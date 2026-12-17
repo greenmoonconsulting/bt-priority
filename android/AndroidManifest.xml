@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BT Priority: keeps the phone's media on the highest checked Bluetooth speaker in range (Main the screen, Keep the
+     watcher started through Shizuku as an instrumentation, App restarts it). No internet, nothing leaves the phone. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="greenmoon.btpriority"
+    android:versionCode="3" android:versionName="1.2">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.android.vending" />
+    </queries>
+    <instrumentation android:name="greenmoon.btpriority.Keep" android:targetPackage="greenmoon.btpriority" />
+    <application android:name=".App" android:label="@string/app_name" android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
+        <activity android:name=".Main" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".App$Boot" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- (Shizuku hands this app its connection here) -->
+        <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="aitechdad.btpriority.shizuku"
+            android:multiprocess="false" android:enabled="true" android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true" />
+    </application>
+</manifest>

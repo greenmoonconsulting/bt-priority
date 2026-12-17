@@ -1,0 +1,15 @@
+App name: BT Priority
+Short description (80 max):
+Keeps your music on the best Bluetooth speaker in range, top one first.
+
+Full description:
+BT Priority keeps music on the highest checked Bluetooth speaker that is in range. Put your speakers in order, top one first; when a better speaker comes into range, the music moves to it, and when it leaves, the next one takes over.
+
+- Order your paired speakers, top first
+- Unchecked devices (hearing aids, earbuds) are never touched, and while one of them plays BT Priority waits
+- Phone calls are never touched
+- No ads, no tracking, no internet: nothing leaves your phone
+
+BT Priority needs the free app Shizuku to switch the audio output.
+
+Category: Tools. Contact: greenmoonconsulting@gmail.com
